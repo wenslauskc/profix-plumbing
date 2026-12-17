@@ -1,0 +1,52 @@
+      <svg viewBox="0 0 520 460">
+        <defs>
+          <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f6fd"/><stop offset=".5" stop-color="#bfe3f6"/><stop offset="1" stop-color="#8cc9ea"/></linearGradient>
+          <linearGradient id="pipeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f6fd"/><stop offset=".5" stop-color="#bfe3f6"/><stop offset="1" stop-color="#8cc9ea"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4fb3e8" stop-opacity=".35"/><stop offset="1" stop-color="#4fb3e8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="290" cy="230" r="210" fill="url(#glow)"/>
+        <circle cx="300" cy="225" r="150" fill="#4fb3e8" opacity=".16"/>
+
+        <!-- main pipe outline + body -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-10 110 H210 Q250 110 250 150 V250 Q250 290 290 290 H410 V330" stroke="#1a87c9" stroke-width="40"/>
+          <path d="M470 40 V250 Q470 290 430 290" stroke="#1a87c9" stroke-width="40"/>
+          <path d="M-10 110 H210 Q250 110 250 150 V250 Q250 290 290 290 H410 V330" stroke="url(#pipe)" stroke-width="30"/>
+          <path d="M470 40 V250 Q470 290 430 290" stroke="url(#pipeV)" stroke-width="30"/>
+          <!-- flowing water -->
+          <path class="water" d="M-10 110 H210 Q250 110 250 150 V250 Q250 290 290 290 H410 V330" stroke="#4fb3e8" stroke-width="8"/>
+          <path class="water" d="M470 40 V250 Q470 290 430 290" stroke="#4fb3e8" stroke-width="8"/>
+        </g>
+        <!-- joints -->
+        <g fill="#1a87c9">
+          <rect x="120" y="86" width="22" height="48" rx="5"/>
+          <rect x="226" y="190" width="48" height="22" rx="5"/>
+          <rect x="446" y="140" width="48" height="22" rx="5"/>
+          <rect x="330" y="266" width="22" height="48" rx="5"/>
+        </g>
+        <!-- valve -->
+        <g>
+          <rect x="173" y="58" width="16" height="34" rx="3" fill="#1a87c9"/>
+          <g class="wheel">
+            <circle cx="181" cy="52" r="26" fill="none" stroke="#1a87c9" stroke-width="7"/>
+            <path d="M181 26 V78 M155 52 H207 M162.6 33.6 L199.4 70.4 M199.4 33.6 L162.6 70.4" stroke="#1a87c9" stroke-width="4"/>
+            <circle cx="181" cy="52" r="8" fill="#fff" stroke="#1a87c9" stroke-width="4"/>
+          </g>
+        </g>
+        <!-- tap head -->
+        <rect x="388" y="326" width="44" height="22" rx="6" fill="#1a87c9"/>
+        <rect x="398" y="346" width="24" height="12" rx="4" fill="#0f6ea8"/>
+        <!-- drops -->
+        <path class="drop" d="M410 360 c0 0 -7 9 -7 13 a7 7 0 0 0 14 0 c0 -4 -7 -13 -7 -13z" fill="#4fb3e8"/>
+        <path class="drop d2" d="M410 360 c0 0 -7 9 -7 13 a7 7 0 0 0 14 0 c0 -4 -7 -13 -7 -13z" fill="#4fb3e8"/>
+        <!-- puddle -->
+        <ellipse cx="410" cy="440" rx="70" ry="11" fill="#4fb3e8" opacity=".25"/>
+        <ellipse class="ring" cx="410" cy="440" rx="22" ry="5" fill="none" stroke="#4fb3e8" stroke-width="2.5"/>
+        <ellipse class="ring r2" cx="410" cy="440" rx="22" ry="5" fill="none" stroke="#4fb3e8" stroke-width="2.5"/>
+        <!-- wrench -->
+        <g transform="translate(70 300) rotate(-35)">
+          <rect x="0" y="-9" width="130" height="18" rx="9" fill="#1a87c9"/>
+          <path d="M120 -28 a30 30 0 1 1 0 56 l0 -16 l16 -6 l0 -12 l-16 -6 z" fill="#1a87c9"/>
+          <circle cx="16" cy="0" r="5" fill="#e9f6fd"/>
+        </g>
+      </svg>

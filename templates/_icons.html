@@ -1,0 +1,40 @@
+{% macro service_icon(k) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if k == 'leak' %}<path d="M5 6h8a3 3 0 0 1 3 3v2"/><path d="M3 6h2M16 11h2v3h-6v-3h2"/><path d="M15 17s-2 2.4-2 3.5a2 2 0 0 0 4 0c0-1.1-2-3.5-2-3.5Z"/>
+{%- elif k == 'drain' %}<circle cx="12" cy="12" r="8"/><path d="M8 10h8M8 14h8M12 6v12"/>
+{%- elif k == 'geyser' %}<rect x="6" y="3" width="12" height="15" rx="6"/><path d="M9 21v-3M15 21v-3M10 9c1-1.5 3-1.5 4 0"/>
+{%- elif k == 'bath' %}<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5.5A2.5 2.5 0 0 1 10.5 4"/><path d="M7 19l-1 2M17 19l1 2"/>
+{%- elif k == 'tank' %}<rect x="5" y="5" width="14" height="15" rx="3"/><path d="M5 10h14M5 15h14M9 3h6"/>
+{%- elif k == 'tile' %}<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>
+{%- else %}<path d="M3 8h9a3 3 0 0 1 3 3v10"/><path d="M3 13h5a2 2 0 0 1 2 2v6"/><path d="M6 6v4M13 18h4"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro sprite() -%}
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.22-.08-.39-.12-.55.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5s-6.5 7.3-6.5 11.8a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.5 12 2.5Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 1-2-2ZM14.7 6.3l2.6-2.6a4 4 0 0 1 3 3l-2.6 2.6"/></symbol>
+  </defs>
+</svg>
+{%- endmacro %}
+
+{% macro logo(light=False) -%}
+<svg viewBox="0 0 40 40" aria-hidden="true">{% if light %}<rect width="40" height="40" rx="12" fill="#fff"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#4fb3e8"/>{% else %}<rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/>{% endif %}</svg>
+{%- endmacro %}
+
+{% macro leak_photo() -%}
+<svg viewBox="0 0 240 150" class="pic" role="img" aria-label="Photo of a leaking pipe joint">
+  <rect width="240" height="150" fill="#dfeef7"/><rect y="106" width="240" height="44" fill="#c9dbe6"/>
+  <rect y="52" width="240" height="26" fill="#9fb7c6"/><rect y="56" width="240" height="8" fill="#c4d6e1"/>
+  <rect x="104" y="44" width="34" height="42" rx="5" fill="#6f8c9e"/>
+  <path d="M121 86c0 0-7 10-7 15a7 7 0 0 0 14 0c0-5-7-15-7-15z" fill="#4fb3e8"/>
+  <path d="M128 112c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z" fill="#4fb3e8"/>
+  <ellipse cx="124" cy="138" rx="40" ry="7" fill="#4fb3e8" opacity=".45"/>
+</svg>
+{%- endmacro %}
