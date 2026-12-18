@@ -98,3 +98,18 @@ python build_static.py docs /profix-plumbing/
 ```
 
 GitHub Pages ignores `.htaccess` and `_headers`, so the extra security headers only apply on Namecheap (Option A/B) or Netlify/Cloudflare. The site itself stays safe there: it has no server code, no login and no forms that send data, and it loads only its own files and Google Fonts.
+
+## Option D: Vercel (free)
+
+The ready-built site for Vercel is in the `site/` folder, with `site/vercel.json` holding the security headers.
+
+**From GitHub (works on a phone):**
+
+1. Sign in at https://vercel.com with your GitHub account.
+2. Go to https://vercel.com/new and **Import** the `profix-plumbing` repository. Private repositories are fine.
+3. Set **Root Directory** to `site` (tap **Edit** next to it) and **Framework Preset** to **Other**. Leave the build settings empty.
+4. Tap **Deploy**. You get a link like `https://profix-plumbing.vercel.app`.
+
+Every push to GitHub updates the Vercel site automatically. After changing `content.py` or adding photos, run `python build_static.py site` and push.
+
+**From a computer**, with Node.js installed: unzip `profix-vercel.zip`, open a terminal in that folder and run `npx vercel deploy --prod`.

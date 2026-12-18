@@ -4,6 +4,7 @@ Export the whole site as plain files in  dist/  so it can be uploaded to ANY hos
 
     python build_static.py                      -> dist/  (for your own domain)
     python build_static.py docs /profix-plumbing/   -> docs/  (for GitHub Pages)
+    python build_static.py site                     -> site/  (for Vercel)
 
 Then upload everything inside dist/ (including the hidden .htaccess file) to public_html.
 A static site has no server code running at all, which makes it the most secure option.
@@ -96,6 +97,14 @@ def main():
                 + "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n")
 
     open(os.path.join(DIST, ".nojekyll"), "w").close()   # GitHub Pages: serve files as they are
+
+    # Same headers for Vercel
+    import json
+    vercel_headers = [{"key": k, "value": v} for k, v in SECURITY_HEADERS.items()]
+    vercel_headers.append({"key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains"})
+    with open(os.path.join(DIST, "vercel.json"), "w") as f:
+        json.dump({"cleanUrls": True, "trailingSlash": False,
+                   "headers": [{"source": "/(.*)", "headers": vercel_headers}]}, f, indent=2)
     print("Built site in", DIST)
     for dirpath, _, files in os.walk(DIST):
         for fn in files:
