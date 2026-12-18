@@ -320,238 +320,53 @@
 <section class="waterband" id="chat">
   <div class="caustics" aria-hidden="true"></div>
   <div class="rise" aria-hidden="true"></div>
-  <div class="wrap rv">
-    <div class="kicker"><svg><use href="#i-wa"/></svg>How a chat with ProFix goes</div>
-    <h2>One message and the problem is on its way to fixed</h2>
-    <p class="lead">Tell us what's wrong, send a photo, and get a price before any work starts. These are example chats.</p>
-  </div>
-  <div class="marquee" aria-label="Example chats between a client and ProFix">
-    <div class="track">
-      
-      <article class="chatcard">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Burst pipe</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Hi, a pipe just burst in my kitchen and water is everywhere<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Close the main valve near the water meter first. Can you send a photo?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli"><svg viewBox="0 0 240 150" class="pic" role="img" aria-label="Photo of a leaking pipe joint">
-  <rect width="240" height="150" fill="#dfeef7"/><rect y="106" width="240" height="44" fill="#c9dbe6"/>
-  <rect y="52" width="240" height="26" fill="#9fb7c6"/><rect y="56" width="240" height="8" fill="#c4d6e1"/>
-  <rect x="104" y="44" width="34" height="42" rx="5" fill="#6f8c9e"/>
-  <path d="M121 86c0 0-7 10-7 15a7 7 0 0 0 14 0c0-5-7-15-7-15z" fill="#4fb3e8"/>
-  <path d="M128 112c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z" fill="#4fb3e8"/>
-  <ellipse cx="124" cy="138" rx="40" ry="7" fill="#4fb3e8" opacity=".45"/>
-</svg>Here it is<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. That joint needs replacing. Send your area and we&#39;ll give you a price.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Sending my location now<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Got it. We&#39;ll confirm the price with you before we start.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Great, thank you!<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap chat-grid">
+    <div class="rv">
+      <div class="kicker"><svg><use href="#i-wa"/></svg>How a chat with ProFix goes</div>
+      <h2>One message and the problem is on its way to fixed</h2>
+      <p class="lead">Tell us what's wrong, send a photo, and get a price before any work starts. Watch a few example chats, or tap a topic to see it.</p>
+      <div class="topics" id="topics" role="group" aria-label="Choose an example chat">
+        <button type="button" data-i="0" aria-pressed="true">Burst pipe</button><button type="button" data-i="1" aria-pressed="false">Blocked drain</button><button type="button" data-i="2" aria-pressed="false">Tiling</button><button type="button" data-i="3" aria-pressed="false">Geyser</button>
+      </div>
+    </div>
+
+    <div class="iphone rv" aria-label="Example WhatsApp chat with ProFix on an iPhone">
+      <div class="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="status" aria-hidden="true">
+          <span id="clock">9:41</span>
+          <span class="sicons">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a10 10 0 0 1 14 0l-1.4 1.4a8 8 0 0 0-11.2 0z"/></svg>
+            <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1"/></svg>
+          </span>
         </div>
-      </article>
-      
-      <article class="chatcard">
-        <header class="cc-head">
+        <div class="wa-head">
+          <svg class="back" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Blocked drain</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Hello, my shower drain is blocked and the water won&#39;t go down<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">We can clear that. Is it just the shower, or the basin too?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Just the shower<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Okay. Send your area and we&#39;ll agree a price before we start.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Here&#39;s my location<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll send you the price before any work starts.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Perfect, thanks<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="who"><b>ProFix Plumbing</b><small id="presence">online</small></div>
+          <svg class="hicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 10 6-3.5v11L15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="hicon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
         </div>
-      </article>
-      
-      <article class="chatcard">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Tiling</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Do you also do tiling? I want my bathroom floor redone<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Yes, we do. Send a photo of the floor and the room size.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">It&#39;s about 2 by 3 metres<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll quote for the plumbing and the tiling together.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Can you also move the basin to the other wall?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Yes, we can. We&#39;ll include it in the same quote.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Great, looking forward to it<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wa-msgs" id="waMsgs" aria-live="off"><div class="daychip">Today</div></div>
+        <div class="wa-bar" aria-hidden="true">
+          <span class="plus">+</span>
+          <div class="wa-input"><span id="waTyped"></span><i class="caret"></i><span class="ph" id="waPh">Message</span></div>
+          <span class="wa-btn" id="waBtn"><svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="send" viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></span>
         </div>
-      </article>
-      
-      <article class="chatcard">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Geyser</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">My geyser is dripping from the overflow pipe<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Switch it off at the distribution board. It may be the pressure valve.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Done, it&#39;s off now<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Good. Send a photo of the geyser label and we&#39;ll quote.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Here&#39;s the label<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll check it and send you a price.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Thank you!<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </article>
-      
-      <article class="chatcard" aria-hidden="true">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Burst pipe</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Hi, a pipe just burst in my kitchen and water is everywhere<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Close the main valve near the water meter first. Can you send a photo?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli"><svg viewBox="0 0 240 150" class="pic" role="img" aria-label="Photo of a leaking pipe joint">
-  <rect width="240" height="150" fill="#dfeef7"/><rect y="106" width="240" height="44" fill="#c9dbe6"/>
-  <rect y="52" width="240" height="26" fill="#9fb7c6"/><rect y="56" width="240" height="8" fill="#c4d6e1"/>
-  <rect x="104" y="44" width="34" height="42" rx="5" fill="#6f8c9e"/>
-  <path d="M121 86c0 0-7 10-7 15a7 7 0 0 0 14 0c0-5-7-15-7-15z" fill="#4fb3e8"/>
-  <path d="M128 112c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z" fill="#4fb3e8"/>
-  <ellipse cx="124" cy="138" rx="40" ry="7" fill="#4fb3e8" opacity=".45"/>
-</svg>Here it is<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. That joint needs replacing. Send your area and we&#39;ll give you a price.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Sending my location now<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Got it. We&#39;ll confirm the price with you before we start.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Great, thank you!<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </article>
-      
-      <article class="chatcard" aria-hidden="true">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Blocked drain</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Hello, my shower drain is blocked and the water won&#39;t go down<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">We can clear that. Is it just the shower, or the basin too?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Just the shower<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Okay. Send your area and we&#39;ll agree a price before we start.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Here&#39;s my location<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll send you the price before any work starts.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Perfect, thanks<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </article>
-      
-      <article class="chatcard" aria-hidden="true">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Tiling</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">Do you also do tiling? I want my bathroom floor redone<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Yes, we do. Send a photo of the floor and the room size.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">It&#39;s about 2 by 3 metres<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll quote for the plumbing and the tiling together.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Can you also move the basin to the other wall?<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Yes, we can. We&#39;ll include it in the same quote.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Great, looking forward to it<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </article>
-      
-      <article class="chatcard" aria-hidden="true">
-        <header class="cc-head">
-          <span class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4fb3e8"/><path d="M20 7.5s-8 9-8 14.5a8 8 0 0 0 16 0C28 16.5 20 7.5 20 7.5Z" fill="#fff"/><path d="M16.5 22.5a3.5 3.5 0 0 0 3.5 3.5" stroke="#1a87c9" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">Geyser</span>
-        </header>
-        <div class="cc-body">
-          
-          <div class="cm cli">My geyser is dripping from the overflow pipe<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Switch it off at the distribution board. It may be the pressure valve.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Done, it&#39;s off now<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Good. Send a photo of the geyser label and we&#39;ll quote.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Here&#39;s the label<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm pro">Thanks. We&#39;ll check it and send you a price.<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="cm cli">Thank you!<span class="tk" aria-hidden="true">✓✓</span></div>
-          
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </article>
-      
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
+  <template id="tpl-photo"><svg viewBox="0 0 240 150" class="pic" role="img" aria-label="Photo of a leaking pipe joint">
+  <rect width="240" height="150" fill="#dfeef7"/><rect y="106" width="240" height="44" fill="#c9dbe6"/>
+  <rect y="52" width="240" height="26" fill="#9fb7c6"/><rect y="56" width="240" height="8" fill="#c4d6e1"/>
+  <rect x="104" y="44" width="34" height="42" rx="5" fill="#6f8c9e"/>
+  <path d="M121 86c0 0-7 10-7 15a7 7 0 0 0 14 0c0-5-7-15-7-15z" fill="#4fb3e8"/>
+  <path d="M128 112c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z" fill="#4fb3e8"/>
+  <ellipse cx="124" cy="138" rx="40" ry="7" fill="#4fb3e8" opacity=".45"/>
+</svg></template>
+  <script type="application/json" id="chatData">[{"msgs": [["c", "Hi, a pipe just burst in my kitchen and water is everywhere", false], ["p", "Close the main valve near the water meter first. Can you send a photo?", false], ["c", "Here it is", true], ["p", "Thanks. That joint needs replacing. Send your area and we\u0027ll give you a price.", false], ["c", "Sending my location now", false], ["p", "Got it. We\u0027ll confirm the price with you before we start.", false], ["c", "Great, thank you!", false]], "topic": "Burst pipe"}, {"msgs": [["c", "Hello, my shower drain is blocked and the water won\u0027t go down", false], ["p", "We can clear that. Is it just the shower, or the basin too?", false], ["c", "Just the shower", false], ["p", "Okay. Send your area and we\u0027ll agree a price before we start.", false], ["c", "Here\u0027s my location", false], ["p", "Thanks. We\u0027ll send you the price before any work starts.", false], ["c", "Perfect, thanks", false]], "topic": "Blocked drain"}, {"msgs": [["c", "Do you also do tiling? I want my bathroom floor redone", false], ["p", "Yes, we do. Send a photo of the floor and the room size.", false], ["c", "It\u0027s about 2 by 3 metres", false], ["p", "Thanks. We\u0027ll quote for the plumbing and the tiling together.", false], ["c", "Can you also move the basin to the other wall?", false], ["p", "Yes, we can. We\u0027ll include it in the same quote.", false], ["c", "Great, looking forward to it", false]], "topic": "Tiling"}, {"msgs": [["c", "My geyser is dripping from the overflow pipe", false], ["p", "Switch it off at the distribution board. It may be the pressure valve.", false], ["c", "Done, it\u0027s off now", false], ["p", "Good. Send a photo of the geyser label and we\u0027ll quote.", false], ["c", "Here\u0027s the label", false], ["p", "Thanks. We\u0027ll check it and send you a price.", false], ["c", "Thank you!", false]], "topic": "Geyser"}]</script>
 </section>
 <svg class="wave wbot flip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40 C 240 0 480 70 720 34 S 1200 0 1480 36 V60 H0Z"/></svg>
 

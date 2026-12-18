@@ -166,30 +166,46 @@
 <section class="waterband" id="chat">
   <div class="caustics" aria-hidden="true"></div>
   <div class="rise" aria-hidden="true"></div>
-  <div class="wrap rv">
-    <div class="kicker"><svg><use href="#i-wa"/></svg>How a chat with ProFix goes</div>
-    <h2>One message and the problem is on its way to fixed</h2>
-    <p class="lead">Tell us what's wrong, send a photo, and get a price before any work starts. These are example chats.</p>
-  </div>
-  <div class="marquee" aria-label="Example chats between a client and ProFix">
-    <div class="track">
-      {% for copy in range(2) %}{% for c in chats %}
-      <article class="chatcard"{% if copy %} aria-hidden="true"{% endif %}>
-        <header class="cc-head">
-          <span class="avatar">{{ logo() }}</span>
-          <div><b>ProFix Plumbing</b><small>online</small></div>
-          <span class="topic">{{ c.topic }}</span>
-        </header>
-        <div class="cc-body">
-          {% for who, text, photo in c.msgs %}
-          <div class="cm {{ 'pro' if who == 'p' else 'cli' }}">{% if photo %}{{ leak_photo() }}{% endif %}{{ text }}<span class="tk" aria-hidden="true">✓✓</span></div>
-          {% endfor %}
-          <div class="ctyping" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap chat-grid">
+    <div class="rv">
+      <div class="kicker"><svg><use href="#i-wa"/></svg>How a chat with ProFix goes</div>
+      <h2>One message and the problem is on its way to fixed</h2>
+      <p class="lead">Tell us what's wrong, send a photo, and get a price before any work starts. Watch a few example chats, or tap a topic to see it.</p>
+      <div class="topics" id="topics" role="group" aria-label="Choose an example chat">
+        {% for c in chats %}<button type="button" data-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.topic }}</button>{% endfor %}
+      </div>
+    </div>
+
+    <div class="iphone rv" aria-label="Example WhatsApp chat with ProFix on an iPhone">
+      <div class="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="status" aria-hidden="true">
+          <span id="clock">9:41</span>
+          <span class="sicons">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a10 10 0 0 1 14 0l-1.4 1.4a8 8 0 0 0-11.2 0z"/></svg>
+            <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1"/></svg>
+          </span>
         </div>
-      </article>
-      {% endfor %}{% endfor %}
+        <div class="wa-head">
+          <svg class="back" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="avatar">{{ logo() }}</span>
+          <div class="who"><b>ProFix Plumbing</b><small id="presence">online</small></div>
+          <svg class="hicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 10 6-3.5v11L15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="hicon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
+        </div>
+        <div class="wa-msgs" id="waMsgs" aria-live="off"><div class="daychip">Today</div></div>
+        <div class="wa-bar" aria-hidden="true">
+          <span class="plus">+</span>
+          <div class="wa-input"><span id="waTyped"></span><i class="caret"></i><span class="ph" id="waPh">Message</span></div>
+          <span class="wa-btn" id="waBtn"><svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="send" viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></span>
+        </div>
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
+  <template id="tpl-photo">{{ leak_photo() }}</template>
+  <script type="application/json" id="chatData">{{ chats|tojson }}</script>
 </section>
 <svg class="wave wbot flip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40 C 240 0 480 70 720 34 S 1200 0 1480 36 V60 H0Z"/></svg>
 

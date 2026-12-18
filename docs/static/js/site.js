@@ -121,43 +121,101 @@
     b.appendChild(s); setTimeout(() => s.remove(), 650);
   });
 
-  /* ---------- Sliding water chats ----------
-     A card's conversation starts when the card slides into view, keeps going while
-     it is on screen, and is cleared once the card slides out. */
+  /* ---------- One iPhone, chats that play live and then switch ----------
+     All text is set with textContent; nothing here can inject HTML. */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const chatCards = [...document.querySelectorAll('.chatcard')];
-  const players = new Map();
-  chatCards.forEach(card => {
-    const ms = [...card.querySelectorAll('.cm')], typing = card.querySelector('.ctyping');
-    let timers = [], running = false;
-    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-    const clear = () => { timers.forEach(clearTimeout); timers = []; typing.classList.remove('show'); ms.forEach(m => m.classList.remove('show', 'read')); };
-    const play = (i = 0) => {
-      if (!running) return;
-      if (i >= ms.length) { later(() => { clear(); later(() => play(0), 900); }, 5000); return; }   // pause, then the chat starts again
-      const m = ms[i];
-      if (m.classList.contains('pro')) {
-        if (ms[i - 1]) ms[i - 1].classList.add('read');
-        typing.classList.add('show');
-        later(() => { typing.classList.remove('show'); m.classList.add('show'); later(() => play(i + 1), 1500); }, 1200);
-      } else { m.classList.add('show'); later(() => play(i + 1), 1200); }
+  const dataEl = $('chatData'), box = $('waMsgs');
+  if (dataEl && box) {
+    const chats = JSON.parse(dataEl.textContent);
+    const presence = $('presence'), typed = $('waTyped'), input = typed.parentElement, btn = $('waBtn');
+    const topicBtns = [...document.querySelectorAll('#topics button')];
+    const NS = 'http://www.w3.org/2000/svg';
+    const timeNow = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/i, '');
+    let run = 0, current = 0, visible = false, last = null;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const tick = () => {
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 16 11'); svg.setAttribute('class', 'tk');
+      const p = document.createElementNS(NS, 'path');
+      Object.entries({ d: 'M1 6l3 3 6-7M6 9l1 0 6-7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+        .forEach(([k, v]) => p.setAttribute(k, v));
+      svg.appendChild(p); return svg;
     };
-    players.set(card, {
-      start: delay => { if (running) return; running = true; clear(); later(() => play(0), delay); },
-      stop: () => { running = false; clear(); },
-    });
-  });
-  if (still) chatCards.forEach(c => c.querySelectorAll('.cm').forEach(m => m.classList.add('show', 'read')));
-  else if ('IntersectionObserver' in window && chatCards.length) {
-    let queued = 0;   // cards that appear together start a couple of seconds apart
-    const chatObs = new IntersectionObserver(es => {
-      es.forEach(e => {
-        const p = players.get(e.target);
-        if (e.isIntersecting) { p.start(400 + queued * 2600); queued++; setTimeout(() => { queued = Math.max(0, queued - 1); }, 2600); }
-        else p.stop();
-      });
-    }, { threshold: 0.7 });
-    chatCards.forEach(c => chatObs.observe(c));
+    const bubble = (who, text, photo) => {
+      const b = document.createElement('div');
+      b.className = 'bub ' + who + (last !== who ? ' tail' : '') + (photo ? ' photo' : '');
+      last = who;
+      if (photo) b.appendChild($('tpl-photo').content.cloneNode(true));
+      if (text) { const c = document.createElement('div'); c.textContent = text; if (photo) c.className = 'cap'; b.appendChild(c); }
+      const m = document.createElement('span'); m.className = 'meta2'; m.textContent = timeNow();
+      if (who === 'me') m.appendChild(tick());
+      b.appendChild(m);
+      box.appendChild(b);
+      return b;
+    };
+    const trim = () => { while (box.children.length > 12) box.children[1].remove(); };   // keep "Today" chip
+    const clearBox = () => { box.querySelectorAll('.bub, .wa-typing').forEach(n => n.remove()); last = null; };
+    const setTopic = i => topicBtns.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+    const showAll = i => {   // used when motion is reduced
+      clearBox(); setTopic(i);
+      chats[i].msgs.forEach(([w, t, ph]) => { const b = bubble(w === 'p' ? 'pro' : 'me', t, ph); const k = b.querySelector('.tk'); if (k) k.classList.add('read'); });
+    };
+
+    const play = async i => {
+      const me = ++run, alive = () => me === run && visible;
+      current = i; setTopic(i);
+      box.classList.add('out'); await sleep(350); if (me !== run) return;
+      clearBox(); box.classList.remove('out'); box.classList.add('enter');
+      void box.offsetWidth; box.classList.remove('enter');
+      await sleep(700);
+      let lastMine = null;
+      for (const [w, text, photo] of chats[i].msgs) {
+        if (!alive()) return;
+        if (w === 'c') {
+          if (!photo) {
+            input.classList.add('on');
+            for (const ch of text) { typed.textContent += ch; await sleep(ch === ' ' ? 55 : 28 + Math.random() * 32); if (!alive()) return; }
+            btn.classList.add('ready'); await sleep(350);
+          }
+          typed.textContent = ''; input.classList.remove('on'); btn.classList.remove('ready');
+          lastMine = bubble('me', text, photo); trim();
+          await sleep(900);
+        } else {
+          if (lastMine) { const k = lastMine.querySelector('.tk'); if (k) k.classList.add('read'); }
+          await sleep(500); if (!alive()) return;
+          presence.textContent = 'typing…'; presence.classList.add('typing');
+          const t = document.createElement('div'); t.className = 'wa-typing';
+          for (let k = 0; k < 3; k++) t.appendChild(document.createElement('i'));
+          box.appendChild(t);
+          await sleep(1100 + Math.min(1800, text.length * 22));
+          t.remove(); presence.textContent = 'online'; presence.classList.remove('typing');
+          if (!alive()) return;
+          bubble('pro', text); trim();
+          await sleep(1200);
+        }
+      }
+      await sleep(4000);
+      if (alive()) play((i + 1) % chats.length);
+    };
+
+    const phoneEl = box.closest('.iphone');
+    topicBtns.forEach(t => t.addEventListener('click', () => {
+      const i = +t.dataset.i;
+      if (still) { showAll(i); return; }
+      current = i; setTopic(i);
+      const r = phoneEl.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (visible) play(i);   // otherwise it starts as soon as the phone scrolls into view
+    }));
+
+    if (still) showAll(0);
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        const was = visible; visible = e.isIntersecting;
+        if (visible && !was) play(current);           // start, or restart this chat, when the phone comes into view
+        if (!visible) { run++; typed.textContent = ''; input.classList.remove('on'); btn.classList.remove('ready'); presence.textContent = 'online'; presence.classList.remove('typing'); }
+      }), { threshold: 0.4 }).observe(box);
+    } else { visible = true; play(0); }
   }
 
   /* Rising water bubbles */
